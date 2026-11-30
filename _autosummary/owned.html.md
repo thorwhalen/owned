@@ -84,6 +84,10 @@ Posts the given hash string to a blockchain using web3.py, embedding
 the hash as transaction data. Returns a transaction receipt or relevant
 logging info.
 
+#### NOTE
+written for web3.py v6 and v7. It is untested without a running
+Ethereum node (no test here talks to one), so treat it as unverified.
+
 * **Parameters:**
   * **hash_str** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – The hash to be recorded on the blockchain.
   * **provider_uri** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – URI of the Ethereum node to connect to. Defaults to local Ganache.
@@ -136,6 +140,7 @@ where each match contains block number and transaction information.
 #### NOTE
 This naive approach iterates over blocks in the given range. For
 production usage, an indexer or a more direct method is recommended.
+Written for web3.py v6 and v7; untested without a running Ethereum node.
 
 * **Parameters:**
   * **hash_str** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – The hash string to search for on the blockchain.

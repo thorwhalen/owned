@@ -6,10 +6,11 @@
 <link rel="alternate" type="text/markdown" href="owned.html.md">
 <link rel="describedby" href="../llms.txt" type="text/markdown"><link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>owned - owned</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
@@ -442,6 +443,9 @@
 <span class="sd">    the hash as transaction data. Returns a transaction receipt or relevant</span>
 <span class="sd">    logging info.</span>
 
+<span class="sd">    Note: written for web3.py v6 and v7. It is untested without a running</span>
+<span class="sd">    Ethereum node (no test here talks to one), so treat it as unverified.</span>
+
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    hash_str : str</span>
@@ -467,7 +471,7 @@
         <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s2">"web3.py is not installed or not accessible."</span><span class="p">)</span>
 
     <span class="n">w3</span> <span class="o">=</span> <span class="n">Web3</span><span class="p">(</span><span class="n">Web3</span><span class="o">.</span><span class="n">HTTPProvider</span><span class="p">(</span><span class="n">provider_uri</span><span class="p">))</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">w3</span><span class="o">.</span><span class="n">isConnected</span><span class="p">():</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">w3</span><span class="o">.</span><span class="n">is_connected</span><span class="p">():</span>
         <span class="k">raise</span> <span class="ne">ConnectionError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Cannot connect to Ethereum node at </span><span class="si">{</span><span class="n">provider_uri</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">from_address</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">private_key</span><span class="p">:</span>
@@ -475,21 +479,23 @@
             <span class="s2">"from_address and private_key must be provided to sign transactions."</span>
         <span class="p">)</span>
 
-    <span class="n">nonce</span> <span class="o">=</span> <span class="n">w3</span><span class="o">.</span><span class="n">eth</span><span class="o">.</span><span class="n">getTransactionCount</span><span class="p">(</span><span class="n">from_address</span><span class="p">)</span>
+    <span class="n">nonce</span> <span class="o">=</span> <span class="n">w3</span><span class="o">.</span><span class="n">eth</span><span class="o">.</span><span class="n">get_transaction_count</span><span class="p">(</span><span class="n">from_address</span><span class="p">)</span>
 
     <span class="n">tx</span> <span class="o">=</span> <span class="p">{</span>
         <span class="s2">"nonce"</span><span class="p">:</span> <span class="n">nonce</span><span class="p">,</span>
         <span class="s2">"to"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span>  <span class="c1"># No recipient (contract creation not required), just storing data in 'data' field</span>
         <span class="s2">"value"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
         <span class="s2">"gas"</span><span class="p">:</span> <span class="n">gas</span><span class="p">,</span>
-        <span class="s2">"gasPrice"</span><span class="p">:</span> <span class="n">gas_price</span> <span class="k">if</span> <span class="n">gas_price</span> <span class="k">else</span> <span class="n">w3</span><span class="o">.</span><span class="n">eth</span><span class="o">.</span><span class="n">gasPrice</span><span class="p">,</span>
-        <span class="s2">"data"</span><span class="p">:</span> <span class="n">w3</span><span class="o">.</span><span class="n">toHex</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">hash_str</span><span class="p">),</span>
-        <span class="s2">"chainId"</span><span class="p">:</span> <span class="n">w3</span><span class="o">.</span><span class="n">eth</span><span class="o">.</span><span class="n">chainId</span><span class="p">,</span>
+        <span class="s2">"gasPrice"</span><span class="p">:</span> <span class="n">gas_price</span> <span class="k">if</span> <span class="n">gas_price</span> <span class="k">else</span> <span class="n">w3</span><span class="o">.</span><span class="n">eth</span><span class="o">.</span><span class="n">gas_price</span><span class="p">,</span>
+        <span class="s2">"data"</span><span class="p">:</span> <span class="n">w3</span><span class="o">.</span><span class="n">to_hex</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">hash_str</span><span class="p">),</span>
+        <span class="s2">"chainId"</span><span class="p">:</span> <span class="n">w3</span><span class="o">.</span><span class="n">eth</span><span class="o">.</span><span class="n">chain_id</span><span class="p">,</span>
     <span class="p">}</span>
 
     <span class="n">signed_tx</span> <span class="o">=</span> <span class="n">w3</span><span class="o">.</span><span class="n">eth</span><span class="o">.</span><span class="n">account</span><span class="o">.</span><span class="n">sign_transaction</span><span class="p">(</span><span class="n">tx</span><span class="p">,</span> <span class="n">private_key</span><span class="o">=</span><span class="n">private_key</span><span class="p">)</span>
-    <span class="n">tx_hash</span> <span class="o">=</span> <span class="n">w3</span><span class="o">.</span><span class="n">eth</span><span class="o">.</span><span class="n">sendRawTransaction</span><span class="p">(</span><span class="n">signed_tx</span><span class="o">.</span><span class="n">rawTransaction</span><span class="p">)</span>
-    <span class="n">receipt</span> <span class="o">=</span> <span class="n">w3</span><span class="o">.</span><span class="n">eth</span><span class="o">.</span><span class="n">waitForTransactionReceipt</span><span class="p">(</span><span class="n">tx_hash</span><span class="p">)</span>
+    <span class="n">tx_hash</span> <span class="o">=</span> <span class="n">w3</span><span class="o">.</span><span class="n">eth</span><span class="o">.</span><span class="n">send_raw_transaction</span><span class="p">(</span>
+        <span class="nb">getattr</span><span class="p">(</span><span class="n">signed_tx</span><span class="p">,</span> <span class="s2">"raw_transaction"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="n">signed_tx</span><span class="o">.</span><span class="n">rawTransaction</span>
+    <span class="p">)</span>
+    <span class="n">receipt</span> <span class="o">=</span> <span class="n">w3</span><span class="o">.</span><span class="n">eth</span><span class="o">.</span><span class="n">wait_for_transaction_receipt</span><span class="p">(</span><span class="n">tx_hash</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">receipt</span><span class="p">)</span></div>
 
@@ -509,6 +515,7 @@
 
 <span class="sd">    Note: This naive approach iterates over blocks in the given range. For</span>
 <span class="sd">    production usage, an indexer or a more direct method is recommended.</span>
+<span class="sd">    Written for web3.py v6 and v7; untested without a running Ethereum node.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -528,30 +535,29 @@
         <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span><span class="s2">"web3.py is not installed or not accessible."</span><span class="p">)</span>
 
     <span class="n">w3</span> <span class="o">=</span> <span class="n">Web3</span><span class="p">(</span><span class="n">Web3</span><span class="o">.</span><span class="n">HTTPProvider</span><span class="p">(</span><span class="n">provider_uri</span><span class="p">))</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">w3</span><span class="o">.</span><span class="n">isConnected</span><span class="p">():</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">w3</span><span class="o">.</span><span class="n">is_connected</span><span class="p">():</span>
         <span class="k">raise</span> <span class="ne">ConnectionError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Cannot connect to Ethereum node at </span><span class="si">{</span><span class="n">provider_uri</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    <span class="n">current_block</span> <span class="o">=</span> <span class="n">w3</span><span class="o">.</span><span class="n">eth</span><span class="o">.</span><span class="n">blockNumber</span>
+    <span class="n">current_block</span> <span class="o">=</span> <span class="n">w3</span><span class="o">.</span><span class="n">eth</span><span class="o">.</span><span class="n">block_number</span>
     <span class="n">earliest_block</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">current_block</span> <span class="o">-</span> <span class="n">lookback_blocks</span><span class="p">)</span>
 
     <span class="n">matches</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="n">target_hex</span> <span class="o">=</span> <span class="n">w3</span><span class="o">.</span><span class="n">toHex</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">hash_str</span><span class="p">)</span>
+    <span class="n">target_bytes</span> <span class="o">=</span> <span class="n">hash_str</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>  <span class="c1"># what w3.to_hex(text=...) encodes</span>
 
     <span class="k">for</span> <span class="n">block_num</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">earliest_block</span><span class="p">,</span> <span class="n">current_block</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
-        <span class="n">block</span> <span class="o">=</span> <span class="n">w3</span><span class="o">.</span><span class="n">eth</span><span class="o">.</span><span class="n">getBlock</span><span class="p">(</span><span class="n">block_num</span><span class="p">,</span> <span class="n">full_transactions</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">block</span> <span class="o">=</span> <span class="n">w3</span><span class="o">.</span><span class="n">eth</span><span class="o">.</span><span class="n">get_block</span><span class="p">(</span><span class="n">block_num</span><span class="p">,</span> <span class="n">full_transactions</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">tx</span> <span class="ow">in</span> <span class="n">block</span><span class="o">.</span><span class="n">transactions</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">tx</span><span class="o">.</span><span class="n">input</span> <span class="o">==</span> <span class="n">target_hex</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">tx</span><span class="p">[</span><span class="s2">"input"</span><span class="p">])</span> <span class="o">==</span> <span class="n">target_bytes</span><span class="p">:</span>
                 <span class="n">match_info</span> <span class="o">=</span> <span class="p">{</span>
                     <span class="s2">"blockNumber"</span><span class="p">:</span> <span class="n">block_num</span><span class="p">,</span>
                     <span class="s2">"transactionHash"</span><span class="p">:</span> <span class="n">tx</span><span class="o">.</span><span class="n">hash</span><span class="o">.</span><span class="n">hex</span><span class="p">(),</span>
                     <span class="s2">"from"</span><span class="p">:</span> <span class="n">tx</span><span class="p">[</span><span class="s2">"from"</span><span class="p">],</span>
                     <span class="s2">"to"</span><span class="p">:</span> <span class="n">tx</span><span class="p">[</span><span class="s2">"to"</span><span class="p">],</span>
-                    <span class="s2">"data"</span><span class="p">:</span> <span class="n">tx</span><span class="o">.</span><span class="n">input</span><span class="p">,</span>
+                    <span class="s2">"data"</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">tx</span><span class="p">[</span><span class="s2">"input"</span><span class="p">])</span><span class="o">.</span><span class="n">hex</span><span class="p">(),</span>
                 <span class="p">}</span>
                 <span class="n">matches</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">match_info</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">matches</span></div>
-
 
 </pre></div>
         </article>
@@ -581,7 +587,7 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=1d1a88ea"></script>
+</div><script src="../_static/documentation_options.js?v=b45afc8c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

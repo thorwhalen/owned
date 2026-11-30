@@ -1,39 +1,39 @@
 {
   "schema_version": 1,
-  "built_at": "2026-09-22T14:36:06Z",
+  "built_at": "2026-11-30T12:35:12Z",
   "package": {
     "name": "owned",
-    "version": "0.0.6",
+    "version": "0.0.7",
     "display_name": "owned",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "5c7061a701cc32c3d1a94bf6992c9b60cce3253c",
-    "short_commit": "5c7061a",
+    "commit": "09d36e58957576a0377b802332878ebdc65e0fdc",
+    "short_commit": "09d36e5",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/owned",
-    "commit_url": "https://github.com/thorwhalen/owned/commit/5c7061a701cc32c3d1a94bf6992c9b60cce3253c",
+    "commit_url": "https://github.com/thorwhalen/owned/commit/09d36e58957576a0377b802332878ebdc65e0fdc",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/owned",
-    "sha": "5c7061a701cc32c3d1a94bf6992c9b60cce3253c",
+    "sha": "09d36e58957576a0377b802332878ebdc65e0fdc",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "35741238780",
-    "run_url": "https://github.com/thorwhalen/owned/actions/runs/35741238780",
+    "run_id": "46419821657",
+    "run_url": "https://github.com/thorwhalen/owned/actions/runs/46419821657",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.12",
-    "sphinx": "9.1.0",
+    "epythet": "0.2.25",
+    "sphinx": "9.1.1",
     "docutils": "0.22.4",
-    "python": "3.12.14"
+    "python": "3.12.16"
   },
   "config": {
     "theme": "auto",
@@ -60,16 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.0.7",
+    "latest": "0.0.8",
     "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/owned && cd owned\ngit checkout 5c7061a701cc32c3d1a94bf6992c9b60cce3253c\npip install \"epythet==0.2.12\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/thorwhalen/owned && cd owned\ngit checkout 09d36e58957576a0377b802332878ebdc65e0fdc\npip install \"epythet==0.2.25\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": false,
     "notes": [
-      "The documented version (0.0.6) is behind the latest release on PyPI (0.0.7): `pip install owned` gives newer code than these docs describe."
+      "The documented version (0.0.7) is behind the latest release on PyPI (0.0.8): `pip install owned` gives newer code than these docs describe."
     ]
   }
 }

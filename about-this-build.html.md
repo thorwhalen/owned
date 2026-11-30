@@ -2,18 +2,18 @@
 
 # About this build
 
-This documentation was built on **2026-09-22 14:36 UTC** from commit <a href="https://github.com/thorwhalen/owned/commit/5c7061a701cc32c3d1a94bf6992c9b60cce3253c"><code>5c7061a</code></a> on branch <code>master</code>, for **owned 0.0.6** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-11-30 12:35 UTC** from commit <a href="https://github.com/thorwhalen/owned/commit/09d36e58957576a0377b802332878ebdc65e0fdc"><code>09d36e5</code></a> on branch <code>master</code>, for **owned 0.0.7** (from <code>pyproject.toml</code>).
 
 #### WARNING
 The documentation and the package may be misaligned:
 
-- The documented version (0.0.6) is behind the latest release on PyPI (0.0.7): `pip install owned` gives newer code than these docs describe.
+- The documented version (0.0.7) is behind the latest release on PyPI (0.0.8): `pip install owned` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                                                                                                                                         |
 |---------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/thorwhalen/owned/commit/5c7061a701cc32c3d1a94bf6992c9b60cce3253c"><code>5c7061a701cc32c3d1a94bf6992c9b60cce3253c</code></a> |
+| Commit              | <a href="https://github.com/thorwhalen/owned/commit/09d36e58957576a0377b802332878ebdc65e0fdc"><code>09d36e58957576a0377b802332878ebdc65e0fdc</code></a> |
 | Branch              | <code>master</code>                                                                                                                                     |
 | Tags at this commit | none                                                                                                                                                    |
 | Working tree        | clean                                                                                                                                                   |
@@ -24,18 +24,18 @@ The documentation and the package may be misaligned:
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>thorwhalen/owned</code>                                                              |
-| Run          | <a href="https://github.com/thorwhalen/owned/actions/runs/35741238780">35741238780</a>     |
+| Run          | <a href="https://github.com/thorwhalen/owned/actions/runs/46419821657">46419821657</a>     |
 | Ref          | <code>refs/heads/master</code>                                                             |
-| Event commit | <code>5c7061a701cc32c3d1a94bf6992c9b60cce3253c</code> (in the history of the built commit) |
+| Event commit | <code>09d36e58957576a0377b802332878ebdc65e0fdc</code> (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.12  |
-| Sphinx   | 9.1.0   |
+| epythet  | 0.2.25  |
+| Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
-| Python   | 3.12.14 |
+| Python   | 3.12.16 |
 
 ## Configuration as resolved
 
@@ -51,14 +51,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/owned/0.0.7/">0.0.7</a>, newer than the documented version (0.0.6).
+Latest release: <a href="https://pypi.org/project/owned/0.0.8/">0.0.8</a>, newer than the documented version (0.0.7).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/owned && cd owned
-git checkout 5c7061a701cc32c3d1a94bf6992c9b60cce3253c
-pip install "epythet==0.2.12"
+git checkout 09d36e58957576a0377b802332878ebdc65e0fdc
+pip install "epythet==0.2.25"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 
