@@ -190,6 +190,9 @@ def post_hash_to_blockchain(
     the hash as transaction data. Returns a transaction receipt or relevant
     logging info.
 
+    Note: written for web3.py v6 and v7. It is untested without a running
+    Ethereum node (no test here talks to one), so treat it as unverified.
+
     Parameters
     ----------
     hash_str : str
@@ -215,7 +218,7 @@ def post_hash_to_blockchain(
         raise ImportError("web3.py is not installed or not accessible.")
 
     w3 = Web3(Web3.HTTPProvider(provider_uri))
-    if not w3.isConnected():
+    if not w3.is_connected():
         raise ConnectionError(f"Cannot connect to Ethereum node at {provider_uri}")
 
     if not from_address or not private_key:
@@ -223,21 +226,23 @@ def post_hash_to_blockchain(
             "from_address and private_key must be provided to sign transactions."
         )
 
-    nonce = w3.eth.getTransactionCount(from_address)
+    nonce = w3.eth.get_transaction_count(from_address)
 
     tx = {
         "nonce": nonce,
         "to": "",  # No recipient (contract creation not required), just storing data in 'data' field
         "value": 0,
         "gas": gas,
-        "gasPrice": gas_price if gas_price else w3.eth.gasPrice,
-        "data": w3.toHex(text=hash_str),
-        "chainId": w3.eth.chainId,
+        "gasPrice": gas_price if gas_price else w3.eth.gas_price,
+        "data": w3.to_hex(text=hash_str),
+        "chainId": w3.eth.chain_id,
     }
 
     signed_tx = w3.eth.account.sign_transaction(tx, private_key=private_key)
-    tx_hash = w3.eth.sendRawTransaction(signed_tx.rawTransaction)
-    receipt = w3.eth.waitForTransactionReceipt(tx_hash)
+    tx_hash = w3.eth.send_raw_transaction(
+        getattr(signed_tx, "raw_transaction", None) or signed_tx.rawTransaction
+    )
+    receipt = w3.eth.wait_for_transaction_receipt(tx_hash)
 
     return dict(receipt)
 
@@ -254,6 +259,7 @@ def verify_hash_on_blockchain(
 
     Note: This naive approach iterates over blocks in the given range. For
     production usage, an indexer or a more direct method is recommended.
+    Written for web3.py v6 and v7; untested without a running Ethereum node.
 
     Parameters
     ----------
@@ -273,25 +279,25 @@ def verify_hash_on_blockchain(
         raise ImportError("web3.py is not installed or not accessible.")
 
     w3 = Web3(Web3.HTTPProvider(provider_uri))
-    if not w3.isConnected():
+    if not w3.is_connected():
         raise ConnectionError(f"Cannot connect to Ethereum node at {provider_uri}")
 
-    current_block = w3.eth.blockNumber
+    current_block = w3.eth.block_number
     earliest_block = max(0, current_block - lookback_blocks)
 
     matches = []
-    target_hex = w3.toHex(text=hash_str)
+    target_bytes = hash_str.encode("utf-8")  # what w3.to_hex(text=...) encodes
 
     for block_num in range(earliest_block, current_block + 1):
-        block = w3.eth.getBlock(block_num, full_transactions=True)
+        block = w3.eth.get_block(block_num, full_transactions=True)
         for tx in block.transactions:
-            if tx.input == target_hex:
+            if bytes(tx["input"]) == target_bytes:
                 match_info = {
                     "blockNumber": block_num,
                     "transactionHash": tx.hash.hex(),
                     "from": tx["from"],
                     "to": tx["to"],
-                    "data": tx.input,
+                    "data": bytes(tx["input"]).hex(),
                 }
                 matches.append(match_info)
 
