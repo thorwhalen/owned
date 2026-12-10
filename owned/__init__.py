@@ -182,7 +182,7 @@ def post_hash_to_blockchain(
     provider_uri: str = "http://127.0.0.1:8545",
     from_address: str = None,
     private_key: str = None,
-    gas: int = 21000,
+    gas: int = None,
     gas_price: int = None,
 ):
     """
@@ -204,7 +204,9 @@ def post_hash_to_blockchain(
     private_key : str, optional
         Private key for the above from_address. Required if signing locally.
     gas : int, optional
-        Gas limit for the transaction. Defaults to 21000 (simple ETH transfer).
+        Gas limit for the transaction. If not given, it is estimated by the node
+        (``w3.eth.estimate_gas``): a bare transfer's 21000 is not enough once the
+        hash is attached as calldata.
     gas_price : int, optional
         Gas price in wei. If not provided, a default strategy may be used.
 
@@ -230,13 +232,16 @@ def post_hash_to_blockchain(
 
     tx = {
         "nonce": nonce,
-        "to": "",  # No recipient (contract creation not required), just storing data in 'data' field
+        # A zero-value self-send carrying the hash in `data`. An empty `to` is not a
+        # valid address, and omitting `to` would make this a contract creation.
+        "to": from_address,
+        "from": from_address,
         "value": 0,
-        "gas": gas,
         "gasPrice": gas_price if gas_price else w3.eth.gas_price,
         "data": w3.to_hex(text=hash_str),
         "chainId": w3.eth.chain_id,
     }
+    tx["gas"] = gas if gas else w3.eth.estimate_gas(tx)
 
     signed_tx = w3.eth.account.sign_transaction(tx, private_key=private_key)
     tx_hash = w3.eth.send_raw_transaction(
