@@ -78,7 +78,7 @@ Returns the SHA256 hex digest for the given content.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### owned.post_hash_to_blockchain(hash_str, provider_uri='http://127.0.0.1:8545', from_address=None, private_key=None, gas=21000, gas_price=None)
+### owned.post_hash_to_blockchain(hash_str, provider_uri='http://127.0.0.1:8545', from_address=None, private_key=None, gas=None, gas_price=None)
 
 Posts the given hash string to a blockchain using web3.py, embedding
 the hash as transaction data. Returns a transaction receipt or relevant
@@ -93,7 +93,9 @@ Ethereum node (no test here talks to one), so treat it as unverified.
   * **provider_uri** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – URI of the Ethereum node to connect to. Defaults to local Ganache.
   * **from_address** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Address from which to send the transaction. Required if signing locally.
   * **private_key** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Private key for the above from_address. Required if signing locally.
-  * **gas** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Gas limit for the transaction. Defaults to 21000 (simple ETH transfer).
+  * **gas** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Gas limit for the transaction. If not given, it is estimated by the node
+    (`w3.eth.estimate_gas`): a bare transfer’s 21000 is not enough once the
+    hash is attached as calldata.
   * **gas_price** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Gas price in wei. If not provided, a default strategy may be used.
 * **Returns:**
   A transaction receipt dict if the transaction is sent successfully,

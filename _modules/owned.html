@@ -435,7 +435,7 @@
     <span class="n">provider_uri</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"http://127.0.0.1:8545"</span><span class="p">,</span>
     <span class="n">from_address</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">private_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">gas</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">21000</span><span class="p">,</span>
+    <span class="n">gas</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">gas_price</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
@@ -457,7 +457,9 @@
 <span class="sd">    private_key : str, optional</span>
 <span class="sd">        Private key for the above from_address. Required if signing locally.</span>
 <span class="sd">    gas : int, optional</span>
-<span class="sd">        Gas limit for the transaction. Defaults to 21000 (simple ETH transfer).</span>
+<span class="sd">        Gas limit for the transaction. If not given, it is estimated by the node</span>
+<span class="sd">        (``w3.eth.estimate_gas``): a bare transfer's 21000 is not enough once the</span>
+<span class="sd">        hash is attached as calldata.</span>
 <span class="sd">    gas_price : int, optional</span>
 <span class="sd">        Gas price in wei. If not provided, a default strategy may be used.</span>
 
@@ -483,13 +485,16 @@
 
     <span class="n">tx</span> <span class="o">=</span> <span class="p">{</span>
         <span class="s2">"nonce"</span><span class="p">:</span> <span class="n">nonce</span><span class="p">,</span>
-        <span class="s2">"to"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span>  <span class="c1"># No recipient (contract creation not required), just storing data in 'data' field</span>
+        <span class="c1"># A zero-value self-send carrying the hash in `data`. An empty `to` is not a</span>
+        <span class="c1"># valid address, and omitting `to` would make this a contract creation.</span>
+        <span class="s2">"to"</span><span class="p">:</span> <span class="n">from_address</span><span class="p">,</span>
+        <span class="s2">"from"</span><span class="p">:</span> <span class="n">from_address</span><span class="p">,</span>
         <span class="s2">"value"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-        <span class="s2">"gas"</span><span class="p">:</span> <span class="n">gas</span><span class="p">,</span>
         <span class="s2">"gasPrice"</span><span class="p">:</span> <span class="n">gas_price</span> <span class="k">if</span> <span class="n">gas_price</span> <span class="k">else</span> <span class="n">w3</span><span class="o">.</span><span class="n">eth</span><span class="o">.</span><span class="n">gas_price</span><span class="p">,</span>
         <span class="s2">"data"</span><span class="p">:</span> <span class="n">w3</span><span class="o">.</span><span class="n">to_hex</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">hash_str</span><span class="p">),</span>
         <span class="s2">"chainId"</span><span class="p">:</span> <span class="n">w3</span><span class="o">.</span><span class="n">eth</span><span class="o">.</span><span class="n">chain_id</span><span class="p">,</span>
     <span class="p">}</span>
+    <span class="n">tx</span><span class="p">[</span><span class="s2">"gas"</span><span class="p">]</span> <span class="o">=</span> <span class="n">gas</span> <span class="k">if</span> <span class="n">gas</span> <span class="k">else</span> <span class="n">w3</span><span class="o">.</span><span class="n">eth</span><span class="o">.</span><span class="n">estimate_gas</span><span class="p">(</span><span class="n">tx</span><span class="p">)</span>
 
     <span class="n">signed_tx</span> <span class="o">=</span> <span class="n">w3</span><span class="o">.</span><span class="n">eth</span><span class="o">.</span><span class="n">account</span><span class="o">.</span><span class="n">sign_transaction</span><span class="p">(</span><span class="n">tx</span><span class="p">,</span> <span class="n">private_key</span><span class="o">=</span><span class="n">private_key</span><span class="p">)</span>
     <span class="n">tx_hash</span> <span class="o">=</span> <span class="n">w3</span><span class="o">.</span><span class="n">eth</span><span class="o">.</span><span class="n">send_raw_transaction</span><span class="p">(</span>
@@ -587,7 +592,7 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=b45afc8c"></script>
+</div><script src="../_static/documentation_options.js?v=162d0dcb"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

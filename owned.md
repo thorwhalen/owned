@@ -1,4 +1,4 @@
-> built 2026-11-30 12:35 UTC from 09d36e5 (master) · owned 0.0.7. Details: build_info.json
+> built 2026-12-10 17:09 UTC from 177bac7 (master) · owned 0.0.8. Details: build_info.json
 
 # index.html.md
 
@@ -157,7 +157,7 @@ Returns the SHA256 hex digest for the given content.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### owned.post_hash_to_blockchain(hash_str, provider_uri='http://127.0.0.1:8545', from_address=None, private_key=None, gas=21000, gas_price=None)
+### owned.post_hash_to_blockchain(hash_str, provider_uri='http://127.0.0.1:8545', from_address=None, private_key=None, gas=None, gas_price=None)
 
 Posts the given hash string to a blockchain using web3.py, embedding
 the hash as transaction data. Returns a transaction receipt or relevant
@@ -172,7 +172,9 @@ Ethereum node (no test here talks to one), so treat it as unverified.
   * **provider_uri** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – URI of the Ethereum node to connect to. Defaults to local Ganache.
   * **from_address** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Address from which to send the transaction. Required if signing locally.
   * **private_key** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Private key for the above from_address. Required if signing locally.
-  * **gas** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Gas limit for the transaction. Defaults to 21000 (simple ETH transfer).
+  * **gas** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Gas limit for the transaction. If not given, it is estimated by the node
+    (`w3.eth.estimate_gas`): a bare transfer’s 21000 is not enough once the
+    hash is attached as calldata.
   * **gas_price** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Gas price in wei. If not provided, a default strategy may be used.
 * **Returns:**
   A transaction receipt dict if the transaction is sent successfully,
@@ -246,18 +248,16 @@ additional embedded data.
 
 # About this build
 
-This documentation was built on **2026-11-30 12:35 UTC** from commit <a href="https://github.com/thorwhalen/owned/commit/09d36e58957576a0377b802332878ebdc65e0fdc"><code>09d36e5</code></a> on branch <code>master</code>, for **owned 0.0.7** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-10 17:09 UTC** from commit <a href="https://github.com/thorwhalen/owned/commit/177bac7192be9223a94d39349139a937dbcdb548"><code>177bac7</code></a> on branch <code>master</code>, for **owned 0.0.8** (from <code>pyproject.toml</code>).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.0.7) is behind the latest release on PyPI (0.0.8): `pip install owned` gives newer code than these docs describe.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                                                                                                                                         |
 |---------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/thorwhalen/owned/commit/09d36e58957576a0377b802332878ebdc65e0fdc"><code>09d36e58957576a0377b802332878ebdc65e0fdc</code></a> |
+| Commit              | <a href="https://github.com/thorwhalen/owned/commit/177bac7192be9223a94d39349139a937dbcdb548"><code>177bac7192be9223a94d39349139a937dbcdb548</code></a> |
 | Branch              | <code>master</code>                                                                                                                                     |
 | Tags at this commit | none                                                                                                                                                    |
 | Working tree        | clean                                                                                                                                                   |
@@ -268,15 +268,15 @@ The documentation and the package may be misaligned:
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>thorwhalen/owned</code>                                                              |
-| Run          | <a href="https://github.com/thorwhalen/owned/actions/runs/46419821657">46419821657</a>     |
+| Run          | <a href="https://github.com/thorwhalen/owned/actions/runs/48600968543">48600968543</a>     |
 | Ref          | <code>refs/heads/master</code>                                                             |
-| Event commit | <code>09d36e58957576a0377b802332878ebdc65e0fdc</code> (in the history of the built commit) |
+| Event commit | <code>177bac7192be9223a94d39349139a937dbcdb548</code> (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.25  |
+| epythet  | 0.2.26  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -295,14 +295,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/owned/0.0.8/">0.0.8</a>, newer than the documented version (0.0.7).
+Latest release: <a href="https://pypi.org/project/owned/0.0.8/">0.0.8</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/owned && cd owned
-git checkout 09d36e58957576a0377b802332878ebdc65e0fdc
-pip install "epythet==0.2.25"
+git checkout 177bac7192be9223a94d39349139a937dbcdb548
+pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 
